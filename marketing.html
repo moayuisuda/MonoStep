@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="MonoStep is a minimalist, flexible and powerful metronome for musicians. Total control over beat counts, flexible subdivision, and custom sample recording."
+    />
+    <meta
+      name="keywords"
+      content="metronome, music practice, tempo, beat, rhythm, time signature, custom samples"
+    />
+    <meta name="author" content="rinnnko" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://moayuisuda.github.io/MonoStep/marketing.html"
+    />
+    <meta
+      property="og:title"
+      content="MonoStep - Minimalist & Powerful Metronome"
+    />
+    <meta
+      property="og:description"
+      content="Total control over beat counts, flexible subdivision, and custom sample recording. Design for musicians."
+    />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta
+      property="twitter:url"
+      content="https://moayuisuda.github.io/MonoStep/marketing.html"
+    />
+    <meta
+      property="twitter:title"
+      content="MonoStep - Minimalist & Powerful Metronome"
+    />
+    <meta
+      property="twitter:description"
+      content="Total control over beat counts, flexible subdivision, and custom sample recording. Design for musicians."
+    />
+
+    <title>MonoStep - Minimalist & Powerful Metronome</title>
+
+    <style>
+      :root {
+        --bg-color: #000000;
+        --surface-color: #111111;
+        --text-primary: #ffffff;
+        --text-secondary: #888888;
+        --accent: #ffffff;
+        --border: #222222;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI",
+          Roboto, Helvetica, Arial, sans-serif;
+        background-color: var(--bg-color);
+        color: var(--text-primary);
+        margin: 0;
+        padding: 0;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: hidden;
+      }
+
+      /* Navigation */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 40px;
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        background: rgba(0, 0, 0, 0.7);
+        position: fixed;
+        top: 0;
+        width: 100%;
+        z-index: 100;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .logo {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 24px;
+      }
+
+      .nav-links a {
+        color: var(--text-secondary);
+        text-decoration: none;
+        font-size: 0.95rem;
+        transition: color 0.3s ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--text-primary);
+      }
+
+      /* Hero Section */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 120px 20px 60px;
+        background: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #000000 70%);
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 8vw, 6rem);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin: 0;
+        line-height: 1.1;
+        background: linear-gradient(180deg, #ffffff 0%, #a0a0a0 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero .subtitle {
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        color: var(--text-secondary);
+        max-width: 600px;
+        margin: 24px auto 40px;
+        font-weight: 400;
+      }
+
+      .download-btn {
+        display: inline-block;
+        background-color: var(--text-primary);
+        color: var(--bg-color);
+        padding: 16px 36px;
+        border-radius: 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          transform 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      .download-btn:hover {
+        transform: scale(1.02);
+        opacity: 0.9;
+      }
+
+      /* Phone Showcase */
+      .showcase {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        padding: 0 20px 100px;
+        max-width: 1200px;
+        margin: -80px auto 0;
+        position: relative;
+        z-index: 10;
+      }
+
+      .phone-frame {
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
+        border: 8px solid #222;
+        width: 100%;
+        max-width: 320px;
+        aspect-ratio: 1242 / 2688;
+        background-color: var(--surface-color);
+        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .phone-frame:first-child {
+        transform: translateY(40px);
+      }
+
+      .phone-frame:hover {
+        transform: translateY(-10px);
+      }
+
+      .phone-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      /* Features Section */
+      .features {
+        padding: 120px 20px;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+      }
+
+      .feature-card {
+        background: var(--surface-color);
+        padding: 40px;
+        border-radius: 20px;
+        border: 1px solid var(--border);
+      }
+
+      .feature-icon {
+        font-size: 2rem;
+        margin-bottom: 20px;
+        color: var(--text-primary);
+      }
+
+      .feature-card h3 {
+        font-size: 1.5rem;
+        margin: 0 0 15px 0;
+        letter-spacing: -0.02em;
+      }
+
+      .feature-card p {
+        color: var(--text-secondary);
+        margin: 0;
+        font-size: 1.05rem;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 60px 20px;
+        text-align: center;
+        color: var(--text-secondary);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .showcase {
+          flex-direction: column;
+          align-items: center;
+          gap: 30px;
+          margin-top: 0;
+        }
+        .phone-frame:first-child {
+          transform: translateY(0);
+        }
+        nav {
+          padding: 15px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="logo">MonoStep</div>
+      <div class="nav-links">
+        <a href="index.html">Support</a>
+        <a href="privacy.html">Privacy</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Master Your Rhythm</h1>
+      <p class="subtitle">
+        A minimalist, flexible and powerful metronome designed for musicians who
+        demand precision without the clutter.
+      </p>
+      <a href="#" class="download-btn">Coming Soon to App Store</a>
+    </header>
+
+    <section class="showcase">
+      <div class="phone-frame">
+        <img
+          src="screenshot1.png"
+          alt="MonoStep Interface - Metronome in action"
+          loading="lazy"
+        />
+      </div>
+      <div class="phone-frame">
+        <img
+          src="screenshot2.png"
+          alt="MonoStep Subdivisions - Advanced beat control"
+          loading="lazy"
+        />
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">⏱️</div>
+          <h3>Total Beat Control</h3>
+          <p>
+            Add or remove beats freely to fit any time signature. Perfect for
+            practicing odd meters and complex polyrhythms.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎵</div>
+          <h3>Flexible Subdivision</h3>
+          <p>
+            Easily master triplets, sixteenth notes, and complex syncopations
+            with our intuitive subdivision engine.
+          </p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🎤</div>
+          <h3>Custom Sampling</h3>
+          <p>
+            Record your own voice, claps, or instrumental hits to replace the
+            standard click. Make your practice sessions truly yours.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Available exclusively on iOS & iPadOS.</p>
+      <p style="margin-top: 10px; font-size: 0.9rem">
+        &copy; 2026 rinnnko. All rights reserved.
+      </p>
+    </footer>
+  </body>
+</html>
