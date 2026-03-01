@@ -163,34 +163,49 @@
 
       /* Phone Showcase */
       .showcase {
-        display: flex;
-        justify-content: center;
-        gap: 40px;
-        padding: 0 20px 100px;
-        max-width: 1200px;
-        margin: -80px auto 0;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 0 40px 120px;
+        max-width: 1400px;
+        margin: -40px auto 0;
         position: relative;
         z-index: 10;
       }
 
       .phone-frame {
-        border-radius: 40px;
+        border-radius: 36px;
         overflow: hidden;
-        box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8);
-        border: 8px solid #222;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9);
+        border: 6px solid #222;
         width: 100%;
-        max-width: 320px;
         aspect-ratio: 1242 / 2688;
         background-color: var(--surface-color);
-        transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        transition:
+          transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.6s ease;
       }
 
-      .phone-frame:first-child {
+      /* 制造高低交错的节奏感 */
+      .phone-frame:nth-child(1) {
         transform: translateY(40px);
+      }
+      .phone-frame:nth-child(2) {
+        transform: translateY(-20px);
+      }
+      .phone-frame:nth-child(3) {
+        transform: translateY(20px);
+      }
+      .phone-frame:nth-child(4) {
+        transform: translateY(60px);
       }
 
       .phone-frame:hover {
-        transform: translateY(-10px);
+        transform: translateY(-10px) scale(1.02);
+        box-shadow:
+          0 40px 80px rgba(0, 0, 0, 1),
+          0 0 40px rgba(255, 255, 255, 0.1);
+        z-index: 20;
       }
 
       .phone-frame img {
@@ -202,7 +217,7 @@
 
       /* Features Section */
       .features {
-        padding: 120px 20px;
+        padding: 80px 20px 120px;
         max-width: 1000px;
         margin: 0 auto;
       }
@@ -247,15 +262,37 @@
       }
 
       /* Responsive */
-      @media (max-width: 768px) {
+      @media (max-width: 1024px) {
         .showcase {
-          flex-direction: column;
-          align-items: center;
+          grid-template-columns: repeat(2, 1fr);
           gap: 30px;
-          margin-top: 0;
+          padding: 0 20px 80px;
         }
-        .phone-frame:first-child {
+        .phone-frame:nth-child(1) {
           transform: translateY(0);
+        }
+        .phone-frame:nth-child(2) {
+          transform: translateY(40px);
+        }
+        .phone-frame:nth-child(3) {
+          transform: translateY(0);
+        }
+        .phone-frame:nth-child(4) {
+          transform: translateY(40px);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .showcase {
+          grid-template-columns: 1fr;
+          gap: 40px;
+        }
+        .phone-frame {
+          max-width: 320px;
+          margin: 0 auto;
+          transform: translateY(
+            0
+          ) !important; /* 取消手机端的错落效果防止排版混乱 */
         }
         nav {
           padding: 15px 20px;
@@ -290,11 +327,17 @@
         />
       </div>
       <div class="phone-frame">
+        <img src="screenshot2.png" alt="MonoStep Settings" loading="lazy" />
+      </div>
+      <div class="phone-frame">
         <img
-          src="screenshot2.png"
-          alt="MonoStep Subdivisions - Advanced beat control"
+          src="screenshot3.png"
+          alt="MonoStep Custom Samples"
           loading="lazy"
         />
+      </div>
+      <div class="phone-frame">
+        <img src="screenshot4.png" alt="MonoStep Subdivisions" loading="lazy" />
       </div>
     </section>
 
